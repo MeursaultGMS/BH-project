@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'sampaguita_admin_state_v1';
+/*const STORAGE_KEY = 'sampaguita_admin_state_v1';
 
 const DEFAULT_STATE = {
   kwhRate: 13,
@@ -552,3 +552,4 @@ function renderAll() {
 }
 
 renderAll();
+*/
