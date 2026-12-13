@@ -57,7 +57,7 @@ h2{
 }
 /*C2
 Public pages
-S10
+Pages in app.js S10
 */
 .band{
   background: var(--sage);
@@ -236,3 +236,745 @@ S10
         max-width: 980px;
         margin: 0 auto;
         padding: 78px 20px 48px}   /* reservation portal content */
+/*C3
+Dashboard Frame
+sidebar and top bar
+S10
+*/
+.shell{
+  display: flex;
+  min-height: 100vh
+}
+.side{
+  width: 230px;
+  flex: none;
+  background: var(--side);
+  padding: 14px 12px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto
+}
+.logo-ring{
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  background: var(--sage);
+  display: grid;
+  place-items: center;
+  flex: none
+}
+.logo-ring img{
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: var(--accent-ink);
+  padding: 6px;
+  object-fit: contain
+}
+.brand-name{
+  font: 700 1.55rem var(--serif);
+  color: var(--sage);
+  margin: 8px 0 0;
+  text-align: center
+}
+.brand-sub{
+  margin: 0 0 14px;
+  font-size: .62rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--mute); text-align: center
+}
+.side nav{
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  flex: 1
+}
+.side nav a{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  font: 700 .72rem var(--serif);
+  text-transform: uppercase;
+  letter-spacing: .03em}
+.side nav a.on{
+  background: var(--beige)
+}
+.ic{
+  width: 22px;
+  text-align: center;
+  font-size: 1.05rem
+}
+.signout{
+  margin-top: 12px;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font: 700 .75rem var(--serif);
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: center
+}
+.mainwrap{
+  flex: 1;
+  min-width: 0;
+  background: var(--bg)
+}
+.topbar{
+  background: var(--beige);
+  min-height: 76px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px
+}
+.chip{
+  text-align: right;
+  line-height: 1.25
+}
+.chip b{
+  display: block;
+  font: 600 .74rem var(--serif);
+  letter-spacing: .06em;
+  text-transform: uppercase
+}
+.chip small{
+  display: block;
+  font-size: .6rem;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--mute)
+}
+.avatar{
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center
+}
+.avatar svg{
+  width: 30px;
+  height: 30px
+}
+.shell main{
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 20px 48px
+}/*notification bell*/
+.bell{
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  font-size: 1.2rem
+}
+.bell i{
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--r);
+  color: var(--accent-ink);
+  font: 700 .72rem/20px 'Public Sans', sans-serif;
+  font-style: normal;
+  text-align: center;
+}
+/*C4*/
+.authwrap{
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px 40px
+}
+.back{
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--sage);
+  font: 600 .9rem var(--serif)
+}
+.auth-logo{
+  display: block;
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 34px;
+  padding: 8px;
+  margin: 0 auto -70px;
+  position: relative
+}
+.auth-card{
+  display: block;
+  background: #fffbe9;
+  padding:84px 34px 26px}
+.auth-card h1{
+  font: 600 1rem var(--serif);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink);
+  margin: 0 0 18px
+}
+.auth-card label{
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: center;
+  gap: 10px;
+  font: 500 1.15rem ui-monospace, Consolas,'Courier New',monospace;
+  margin-bottom: 16px
+}
+.auth-card input{
+  margin: 0;
+  height: 46px;
+  border: 3px solid #1b1b1b;
+  border-radius: 12px;
+  background: #00c9b0
+}
+.hint{
+  color: var(--mute);
+  font-size: .85rem;
+  margin: 12px 0 0;
+  text-align: right
+}
+
+/* C5  */
+.top{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap
+}
+.stats{
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px
+}
+.stat{
+  padding: 14px 16px;
+  border-right: 1px solid var(--line)
+}
+.stat:last-child{
+  border-right:0
+}
+.stat b{
+  display:block;font:700 1.3rem var(--serif);color:var(--sage)
+}
+.stat span{
+  color:var(--mute);font-size:.88rem
+}
+/*owner filter dropdown (income / report) */
+.sel{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .85rem;
+  margin: 0
+}
+.sel select{
+  width: auto;
+  margin: 0;
+  padding: 6px 10px
+}
+/*notification banner on the owner overview */
+.alert{
+  display: block;
+  background: var(--abg);
+  color: #7a5614;
+  border: 1px solid #e6d09a;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 14px;
+  text-decoration: none;
+  font-weight: 600
+}
+/*C6 room cards with photos*/
+.cards{
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
+  gap: 14px
+}
+.card{
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--g);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px
+}
+.card b{
+  font: 700 1.2rem var(--serif);
+  color: var(--sage)
+}
+.card span{
+  color:var(--mute)
+}
+.card .rate{
+  color: var(--ink);
+  font-weight: 600;
+  margin: 4px 0 10px
+}
+.room-img{
+  width: calc(100% + 28px);
+  margin: -14px -14px 10px;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+  background: #eee
+}/* photo on top of card */
+.row.l{
+  justify-content: flex-start;
+  margin-top: auto
+}
+.thumb{
+  width: 64px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block
+}/* small photo in Rooms table */
+.room-hero{
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 0 0 14px
+} /* tenant "My room" photo */
+/*C7*/
+.badge{
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: .8rem;
+  font-weight: 600
+}
+.s-available,
+.s-done,
+.s-paid,
+.s-confirmed,
+.s-active,
+.s-rentdue,
+.s-advancepaid{
+  background: var(--gbg);
+  color: var(--g)
+}
+.s-occupied,
+.s-inprogress,
+.s-contacted,
+.s-scheduled,
+.s-advance,
+.s-upcoming{
+  background: var(--bbg);
+  color: var(--b)
+}
+.s-reserved,
+.s-pending,
+.s-open,
+.s-maintenance,
+.s-new,
+.s-unpaid,
+.s-duesoon,
+.s-utility{
+  background: var(--abg);
+  color: var(--a)
+}
+.s-cancelled,
+.s-ended,
+.s-overdue{
+  background: var(--rbg);
+  color: var(--r)
+}
+.scroll{
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px
+}
+table{
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px
+}
+th,td{
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle
+}
+th{
+  font-size: .85rem;
+  color: var(--sage);
+  font-weight: 700;
+  background: #f4ecd8
+}
+tr:last-child td{
+  border-bottom: 0
+}
+td small{
+  display: block;
+  color: var(--mute)
+}
+table.rc{
+  min-width: 0;
+  margin: 8px 0
+}
+/*C9 buttons, forms, panels*/
+.btn{
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 9px 16px;
+  font: 600 .95rem 'Public Sans',system-ui,sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block
+}
+.btn.big{
+  padding: 12px 22px;
+  font-size: 1rem
+}
+.btn.sm{
+  padding: 5px 12px;
+  font-size: .85rem
+}
+.btn.ghost{
+  background: transparent;
+  color: var(--ink);
+  border-color: #9aa59d
+}
+.btn.danger{
+  background: var(--r);
+  border-color: var(--r)
+}/*"Yes, delete" button */
+.btn:disabled{
+  opacity: .4;
+  cursor: not-allowed
+}/* delete not allowed */
+.empty{
+  color: var(--mute);
+  padding: 16px;
+  background: var(--surface);
+  border: 1px dashed #cfc6ad;
+  border-radius: 10px
+}
+label{
+  display: block;
+  font-weight: 500;
+  font-size: .92rem;
+  margin-bottom:
+  12px}
+input,select{
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit
+}
+.panel{
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  max-width: 440px
+}
+.panel.wide{
+  max-width: 520px}
+.panel h1{
+  font-size: 1.5rem;
+  margin-bottom: 12px
+}
+.row{
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 8px;
+  flex-wrap: wrap
+}
+.link{
+  background: none;
+  border: 0;
+  color: var(--sage);
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline
+}
+.total{
+  font: 700 1.1rem var(--serif);
+  color: var(--sage);
+  margin: 4px 0 8px
+}/*live total in utility form */
+dialog{
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  width: min(440px,92vw);
+  padding: 20px;
+  max-height: 92vh;
+  overflow-y: auto
+}
+dialog::backdrop{
+  background: rgba(30,40,34,.5)
+}
+dialog h2{
+  margin-top: 0
+}
+#toast{
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom,0px));
+  transform: translateX(-50%);
+  background: var(--sage);
+  color: var(--accent-ink);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: .9rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+  z-index: 20;
+  max-width: 90vw
+}
+#toast.show{
+  opacity: 1
+}
+/* [C10] ACCESSIBILITY */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible{
+  outline: 2px solid var(--sage);
+  outline-offset: 2px
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}}
+
+/*C11*/
+@media (max-width:820px){
+.hero-in{
+  grid-template-columns: 1fr
+}
+.hero-art{
+  order: -1
+}
+.shell{
+  flex-direction: column
+}
+.side{
+  width: 100%;
+  height: auto;
+  position: static;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px 12px;
+  padding: 10px 14px
+}
+.logo-ring{
+  width: 56px;
+  height: 56px
+}
+.logo-ring img{
+  width: 44px;
+  height: 44px;
+  padding: 3px
+}
+.brand-name{
+  font-size: 1.2rem;
+  margin: 0
+}
+.brand-sub{
+  margin: 0;
+  flex: 1
+}
+.side nav{
+  flex-direction: row;
+  overflow-x: auto;
+  width: 100%;
+  flex: none
+}
+.side nav a{
+  white-space: nowrap
+}
+.signout{
+  margin: 0
+}
+.topbar{
+  min-height: 60px;
+  padding: 0 14px
+}
+}
+/*C12 */
+@media (max-width:560px){
+.mark{
+  width: 72px;
+  height: 72px;
+  left: 10px
+}
+.mark img{
+  width: 62px;
+  height: 62px
+}
+.band nav{
+  margin-left: 86px
+}
+.titlebar{
+  padding: 6px 14px 16px 14px
+}
+.titlebar h1{
+  letter-spacing: .14em
+}
+.auth-card label{
+  grid-template-columns: 1fr
+}
+main.pub{
+  padding-top: 60px
+}
+}
+/* C13 S9*/
+.toolbar{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 12px
+}
+.toolbar .search{
+  flex: 1;
+  min-width: 180px;
+  max-width: 320px;
+  margin: 0;
+  border-radius: 99px;
+  padding: 9px 16px
+}
+.sel input{
+  width: auto;
+  margin: 0;
+  padding: 6px 10px
+}
+.acts{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start
+}/* stacked action buttons */
+.pills{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap
+}
+.pill{
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 8px 18px;
+  font: 600 .9rem 'Public Sans',sans-serif;cursor:pointer
+}
+.pill.on{
+  background: var(--sage);
+  color: var(--accent-ink);
+  border-color: var(--sage)
+}
+.log{
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px
+}
+.log-item{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line)
+}
+.log-item:last-child{
+  border-bottom: 0
+}
+.log-item p{
+  margin: 4px 0 2px
+}
+.log-item small{
+  color: var(--mute)
+}
+.strike{
+  text-decoration: line-through;
+  color: var(--mute)
+}
+.s-normal{
+  background: #efe6d2;
+  color: #8a6a2a
+}
+.s-urgent{
+  background: #c96f4f;
+  color: var(--accent-ink)
+}
+.s-completed,.s-approved{
+  background: var(--gbg);
+  color: var(--g)
+}
+.s-declined{
+  background: #eee7d6;
+  color: var(--mute)
+}
+/* C14] Payments & due date pages */
+.sum{
+  text-align: right;
+  color: var(--mute);
+  margin: 8px 2px 0;
+  font-size: .9rem
+}
+.sum b{
+  color: var(--sage)
+}
+.stats + h2{
+  margin-top: 22px
+}
+
+/* C15 Electricity & water meter table */
+input.meter{
+  width: 84px;
+  margin: 0;
+  background: #faf6ea;
+  padding: 7px 8px
+}
+input.meter:disabled{
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink)
+}
+.due{
+  color: var(--sage);
+  font-size: 1.05rem
+}

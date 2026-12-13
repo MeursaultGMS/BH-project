@@ -26,18 +26,18 @@ POST /api/login · POST /api/users · PUT /api/users/<id>/password · DELETE /ap
 GET /api/bootstrap · PUT /api/state (validated) · GET /api/dues
  
 ## Connecting app.js (4 small edits, search the labels)
-1. **[S2.8] save** – send data to Python:
+1. **[S2] save** – send data to Python:
 ```js
 const save = () => { const {users, ...rest} = db;
   fetch('/api/state', {method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(rest)})
     .then(r => r.ok ? null : r.json().then(e => toast(e.error))).catch(() => toast('Server offline')) };
 ```
-2. **[S14.1] boot** – load from Python (seed once if empty):
+2. **[S14] boot** – load from Python (seed once if empty):
 ```js
 const boot = await (await fetch('/api/bootstrap')).json();
 if (boot.state) { db = boot.state; db.users = boot.users } else { db = await seed(); save() }
 ```
-3. **[S13.4] login** – replace the `sha()` lookup with
+3. **[S13] login** – replace the `sha()` lookup with
 `const r = await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:d.username,password:d.password,portal:st?'staff':'tenant'})}); if(!r.ok){toast('Wrong login or password');return} const u = await r.json();`
 4. **f-confirm / f-mgr / f-pw** – call `POST /api/users` or `PUT /api/users/<id>/password` instead of `sha()`, and use the returned id for the user.
  
