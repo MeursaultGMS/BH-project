@@ -45,13 +45,15 @@
      Inspection           -> db.inspections + notification + email to TENANT
    ===================================================================== */
 
+   //basaha ug tarung palihug ko
+   
 /* ===== [S1] CONFIG ================================================== */
 const
  KEY   = 'bh-portal-v2',               // [S1.1] localStorage key (v2 = new data shape)
  HOUSE = 'Sampaguita Boardinghouse';   // [S1.2] name shown on receipts and title
 const TYPES = ['Single', 'Studio', 'Bedspace'];   // [S1.3] allowed room types
 // [S1.4] room type -> photo file (put the 3 images next to index.html)
-const ROOM_IMG = { Single: 'single.png', Studio: 'studioype.png', Bedspace: 'bedspacer.png' };
+const ROOM_IMG = { Single: 'single.png', Studio: 'studiotype.png', Bedspace: 'bedspacer.png' };
 // [S1.5] short description shown on each room card
 const TYPE_LABEL = {
   Single:   'Single room - private, 1 bed',
