@@ -1,48 +1,51 @@
-# Sampaguita Boardinghouse – Python backend
- 
-## Setup (clean environment)
+ ##
+ ```
+  app.py            the server: every API route + business rules 
+  database.py       MySQL connection mysql-connector-python
+  config.py         reads settings from .env
+  schema.sql        all tables
+  init_db.py        creates tables + owner account (+ optional demo data)
+  public/           FRONTEND goes here: index.html, app.js, style.css, api.js,
+  logo.png, single.png, studiotype.png, bedspacer.png
 ```
-python -m venv .venv
-.venv\Scripts\activate        # Windows   (Mac/Linux: source .venv/bin/activate)
-pip install -r requirements.txt
-cd backend
-python -m unittest test_backend -v   # 8 tests should pass
-python app.py                        # open http://127.0.0.1:5000
+## step 1.
 ```
-Folder layout: put `index.html, style.css, app.js, logo.png, single.png ...` in `frontend/`.
-Demo logins: owner/owner123, manager/manager123, maria/tenant123.
- 
-## Files (trace map)
-| File | Job | Rubric area |
-|------|-----|-------------|
-| backend/app.py | Flask routes, error handlers, logging | Functionality, errors |
-| backend/billing.py | due dates, payment schedule, bill = rent + kWh + m³ | Code quality, tracing |
-| backend/validation.py | rejects double payment, bad readings, duplicate rooms, bad email | Data handling |
-| backend/database.py | SQLite: `users` table (hashed passwords) + state document | Data structures |
-| backend/test_backend.py | 8 unit/API tests | Debugging, confidence |
- 
-## API
-POST /api/login · POST /api/users · PUT /api/users/<id>/password · DELETE /api/users/<id>
-GET /api/bootstrap · PUT /api/state (validated) · GET /api/dues
- 
-## Connecting app.js (4 small edits, search the labels)
-1. **[S2] save** – send data to Python:
-```js
-const save = () => { const {users, ...rest} = db;
-  fetch('/api/state', {method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(rest)})
-    .then(r => r.ok ? null : r.json().then(e => toast(e.error))).catch(() => toast('Server offline')) };
+  pip install Flask>=3.0,
+  <4mysql-connector-python>=8.4
+  python-dotenv>=1.0
+  tzdata>=2024.1
+  waitress>=3.0
 ```
-2. **[S14] boot** – load from Python (seed once if empty):
-```js
-const boot = await (await fetch('/api/bootstrap')).json();
-if (boot.state) { db = boot.state; db.users = boot.users } else { db = await seed(); save() }
+## step 2.
+  Create the MySQL user + database (once)
+  In the MySQL console / phpMyAdmin "SQL" tab:
+```sql
+CREATE DATABASE project CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'root'@'localhost' IDENTIFIED BY 'a-random-password';
+GRANT ALL PRIVILEGES ON project.* TO 'root'@'localhost';
 ```
-3. **[S13] login** – replace the `sha()` lookup with
-`const r = await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:d.username,password:d.password,portal:st?'staff':'tenant'})}); if(!r.ok){toast('Wrong login or password');return} const u = await r.json();`
-4. **f-confirm / f-mgr / f-pw** – call `POST /api/users` or `PUT /api/users/<id>/password` instead of `sha()`, and use the returned id for the user.
- 
-## Defense notes
-- Why SQLite: zero setup, real file, runs in a fresh venv.
-- Why `billing.py` is separate: pure functions, easy to trace and test.
-- Limits: emails are a demo outbox (not sent); state is saved as one validated document.
- 
+## step 3. create account
+
+python init_db.py #ask for the owner login and password
+
+## step 4
+
+```
+python app.py
+```
+
+## step 3. create account
+```
+```
+## API (all JSON, cookie session)
+| Who | Route |
+|---|---|
+| public | `GET /api/bootstrap`, `POST /api/reservations`, `POST /api/reservations/lookup`, `POST /api/auth/login`, `POST /api/auth/logout` |
+| tenant | `POST /api/maintenance/request` |
+| owner + manager | `POST /api/rooms`, `PUT/DELETE /api/rooms/<id>`, `POST /api/rooms/<id>/toggle`, `POST /api/reservations/<id>/contact｜cancel｜confirm`, `POST /api/payments`, `POST /api/payments/<id>/receive`, `PUT /api/readings`, `POST /api/settings/rates`, `POST /api/bills/send｜pay`, `POST /api/maintenance/log`, `POST /api/maintenance/<id>/advance`, `POST /api/inspections`, `POST /api/inspections/<id>/done｜cancel`, `POST /api/notifications/read-all` |
+| owner only | `POST /api/users/<id>/password`, `POST /api/rentals/<id>/end`, `DELETE /api/tenants/<id>`, `POST /api/expenses`, `POST /api/managers`, `DELETE /api/managers/<id>` |
+```
+```
+## Differences from the old demo you should know about
+* Roles are stored lowercase: `owner`, `manager`, `tenant` (the old seed used `Admin`/`Manager`/`Tenant`, which app.js's checks never matched).
+* Logins are case-insensitive.

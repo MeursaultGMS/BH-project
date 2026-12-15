@@ -4,18 +4,11 @@
    Press Ctrl+F and search the label.
    Search "[BACKEND]" 
    to see every place a server call would replace code.
-   
-   FLOW OF EVERY CLICK:
-     button has data-act="name:value"  ->  [S13] click listener
-       -> A.name(value)  in [S12]  ->  changes db  ->  save()  ->  render()
-   FLOW OF EVERY FORM:
-     <form id="f-xxx"> -> [S13] submit listener -> branch "f.id==='f-xxx'"
-       -> changes db -> save() -> render() -> toast()
 
    SECTIONS
      [S1]  Config, constants, room photos
      [S2]  Small helpers (format, date, hash, toast, storage)
-     [S3]  Seed (demo) data = the "database" shape
+     not available [S3]  Seed (demo) data = the "database" shape
      [S4]  Session (who is logged in) + lookups
      [S5]  UI builders (badge, button, table, form field, dialog)
      [S6]  Business logic (due dates, payments, notifications, income)
@@ -87,64 +80,6 @@ async function sha(s) {
 }
 const rcpt = n => 'R-' + String(n).padStart(4, '0');                       // [S2.11] receipt number format R-0007
 
-/* ===== [S3] SEED DATA (demo database) =============================== */
-// [S3.1] builds the starting data. [BACKEND] these become database tables (see BACKEND_GUIDE.md)
-async function seed() {
-  const o = await sha('Admin123'), m = await sha('Manager123'), t = await sha('Tenant123');
-  return {
-    seq: 100, rc: 6,                               // seq = id counter, rc = receipt counter
-    gone: { rooms: {}, tenants: {} },              // names of deleted rooms/tenants so old receipts still show a name
-    users: [                                        // login accounts (role decides which portal opens)
-      { id: 1, username: 'Admin',   password: o, role: 'Admin' },
-      { id: 2, username: 'Manager', password: m, role: 'Manager' },
-      { id: 3, username: 'maria',   password: t, role: 'Tenant' }],
-    tenants: [                                      // tenant profile, linked to users by "user"
-      { id: 1, user: 3, name: 'Maria Santos',  phone: '0917 000 0001', email: 'maria.santos@gmail.com',  address: 'Purok 3, Sample Barangay', date: '2026-06-01' }],
-    rooms: [                                        // [id, number, type, monthly rate, status]
-      [1, '101', 'Single', 2500, 'Occupied'], 
-      [2, '102', 'Single', 2500, 'Occupied'],
-      [3, '103', 'Studio', 4000, 'Available'], 
-      [4, '104', 'Studio', 4000, 'Reserved'],
-      [5, '105', 'Bedspace', 1500, 'Available'],
-      [6, '201', 'Studio', 4000, 'Maintenance'],
-      [7, '106', 'Single', 2500, 'Available']
-    ].map(([id, number, type, rate, status]) => ({ id, number, type, rate, status })),
-    reservations: [{ id: 1, name: 'Ana Lim', phone: '0917 000 0003', email: 'ana.lim@gmail.com', address: 'Purok 5, Sample Barangay', room: 4, rdate: '2026-12-01', move: '2026-12-15', status: 'Pending' }],
-    // rental = tenant + room. dueDay = day of the month rent is due.
-    rentals: [
-      { id: 1, tenant: 1, room: 1, start: '2026-06-01', end: '', rent: 2500, dueDay: 5,  status: 'Active' },
-      { id: 2, tenant: 2, room: 2, start: '2026-08-15', end: '', rent: 2500, dueDay: 15, status: 'Active' }],
-    // payment: kind = 'Rent due' | 'Advance' | 'Utility', period = month it pays for, by = who collected it
-    payments: [
-      [1, 1, '2026-09-05', 'Cash (face to face)', 'Paid'],
-      [2, 1, '2026-10-04', 'Cash (face to face)', 'Paid'],
-      [3, 1, '2026-11-05', 'Cash (face to face)', 'Paid'],
-      [4, 2, '2026-09-06', 'Cash (face to face)', 'Paid'], 
-      [5, 2, '2026-10-06', 'Cash (face to face)', 'Paid'], 
-      [6, 2, '2026-11-10', 'GCash', 'Pending']].map(([id, rental, date, method, status]) => ({ 
-        id, rental, amount: 2500, date, method, status, receipt: rcpt(id), 
-        kind: 'Rent due', period: date.slice(0, 7), note: '', by: 'owner' })),
-    expenses: [
-      { id: 1, user: 1, desc: 'Electricity bill', amount: 3200, date: '2026-11-12' }, 
-      { id: 2, user: 1, desc: 'Water bill', amount: 900, date: '2026-11-14' }, 
-      { id: 3, user: 1, desc: 'Electricity bill', amount: 3000, date: '2026-10-12' }],
-    maint: [   // caretaker log. loc = free text place, rental = tenant room (optional), priority = Normal | Urgent
-      { id: 1, rental: 2, desc: 'Ceiling fan stopped working', date: '2026-11-20', status: 'Open', priority: 'Normal' },
-      { id: 2, loc: 'Ground Pantry', desc: 'Refill 5-gallon drinking water containers (4x)', date: '2026-12-05', status: 'Done', priority: 'Normal' },
-      { id: 3, loc: 'Room 203 (Vacant)', desc: 'Repaint window sill and test digital sub-meter display', date: '2026-12-07', status: 'Open', priority: 'Urgent' }],
-    // NEW tables --------------------------------------------------------
-    notes: [{ id: 90, to: 'owner', title: 'Welcome', text: 'New reservations and payments collected by the manager appear here.', date: today(), read: false }], // to = 'owner' | 'manager' | tenant id
-    emails: [],        // demo outbox: emails "sent" to tenants/clients  [BACKEND] real emails
-    inspections: [],   // scheduled room inspections
-    meterRate: 13,     // electricity rate per kWh (editable on Payments & dues)
-    waterRate: 30,     // water rate per cubic meter (m³)
-    // each tenant's own meters per month: prev/curr = electricity kWh, wprev/wcurr = water m³. status Unpaid | Paid
-    readings: [
-      { id: 92, rental: 1, month: curMonth(), prev: 1208, curr: 1518, wprev: 40, wcurr: 46, rate: 13, wrate: 30, status: 'Unpaid' },
-      { id: 93, rental: 2, month: curMonth(), prev: 2110, curr: 2235, wprev: 55, wcurr: 60, rate: 13, wrate: 30, status: 'Unpaid' }]
-
-  };
-}
 
 /* ===== [S4] SESSION + LOOKUPS ======================================= */
 // [S4.1] read/write who is logged in (kept per browser tab). [BACKEND] use a secure cookie / JWT instead
@@ -461,7 +396,6 @@ function render() {
 /* ===== [S12] ACTIONS (data-act buttons) ============================= */
 const A = {
   close() { $('#dlg').close() },                                                                     // [S12.1] close popup
-  async reset() { db = await seed(); save(); sset('tenant', null); sset('staff', null); lookup = null; render(); toast('Demo data restored') }, // [S12.2]
   tout() { sset('tenant', null); location.hash = 'portal'; render() },                               // [S12.3] tenant sign out
   sout() { sset('staff', null); location.hash = 'portal'; render() },                                // [S12.4] staff sign out
   pick(v) { pick = v; location.hash = 'reserve'; render() },                                         // [S12.5] "Reserve" on a room card
@@ -606,12 +540,3 @@ document.addEventListener('submit', async e => {
   save(); render(); toast(m);
 });
 window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0) });   // [S13.5] page change
-
-/* ===== [S14] BOOT =================================================== */
-// [S14.1] load saved data (or demo data), restore login, draw page.  [BACKEND] replace with: db = await (await fetch('/api/bootstrap')).json()
-(async () => {
-  try { db = JSON.parse(localStorage.getItem(KEY)) } catch (e) {}
-  if (!db || !db.rooms) { db = await seed(); save() }
-  SESS = { tenant: sget('tenant'), staff: sget('staff') };
-  render();
-})();
