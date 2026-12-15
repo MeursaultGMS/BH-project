@@ -392,7 +392,7 @@ const AVATAR = '<svg viewBox="0 0 24 24" fill="#111" aria-hidden="true"><circle 
 
 /* ===== [S10] PAGE SHELLS ============================================ */
 // [S10.1] top green band with links. mark=false hides the round logo
-const band = (links, cur, mark = true) => `<header class="band${mark ? '' : ' nomark'}">${mark ? '<a class="mark" href="#home"><img src="logo.png" alt="Sampaguita home" width="90" height="90"></a>' : ''}<nav>${links.map(([h, l]) => `<a href="#${h}" class="${h === cur ? 'on' : ''}">${l}</a>`).join('')}</nav></header>`;
+const band = (links, cur, mark = true) => `<header class="band${mark ? '' : ' nomark'}">${mark ? '<a class="mark" href="#home"><img src="logo.png" alt="Sampaguita home" width="50" height="50" style="border-radius: 30px"r></a>' : ''}<nav>${links.map(([h, l]) => `<a href="#${h}" class="${h === cur ? 'on' : ''}">${l}</a>`).join('')}</nav></header>`;
 const BASE = [['about', 'About us'], ['portal', 'Portals']];
 const RESNAV = [['rooms', 'Available rooms'], ['reserve', 'Reserve'], ['status', 'My reservation'], ['portal', 'Portals']];
 const wordmark = () => '<div class="titlebar"><h1>SAMPAGUITA</h1><h1 class="r">BOARDINGHOUSE</h1></div>';
@@ -406,20 +406,21 @@ const PAGES = {
   portal() { return band(BASE, 'portal') + wordmark() + `<section class="stage"><a class="pbtn" href="#staff"><b>Owner and Manager’s Portal</b><span>Sign in to your Manager or Admin Account</span></a><a class="pbtn" href="#tenant"><b>Tenant’s Portal</b><span>Sign in as Tenant</span></a><a class="pbtn" href="#rooms"><b>Reservation Portal</b><span>Inquire and Reserve a Room</span></a></section>` + foot() }
 };
 // [S10.5] login page. k='s' staff (form f-slogin) or 't' tenant (form f-tlogin) -> handled in [S13]
-const authPage = k => `<div class="authwrap"><a class="back" href="#portal">&larr; Back to portals</a>
+const authPage = k => `<div class="authwrap">
+<a class="back" href="#portal">&larr; Back to portals</a>
 <form id="f-${k}login" class="auth-card">
-  <div class="auth-brand">
-    <img class="auth-logo" src="logo.png" alt="Sampaguita logo" width="56" height="56">
-    <div><span class="eyebrow">${k === 's' ? 'RESTRICTED ADMINISTRATIVE ACCESS' : 'TENANT ACCESS'}</span>
-    <h1>${k === 's' ? 'Owner / Manager' : 'Tenant sign in'}</h1></div>
-  </div>
-  <p class="auth-desc">${k === 's' ? 'Authorized owner and manager accounts only.' : 'Sign in with the login the owner gave you.'}</p>
-  <label>Login<input name="username" required placeholder="Enter your login" autocomplete="username"></label>
-  <label>Password<input name="password" type="password" required placeholder="Enter your password" autocomplete="current-password"></label>
-  <div class="row"><button class="btn">Sign in</button></div>
-  <div class="auth-hint"><strong>Welcome back to Sampaguita</strong><br><small>${k === 's' ? 'Reservations, payments and receipts are logged under your session. Always sign out on a shared device.' : 'You can view your room, bills and receipts here.'}</small></div>
+<div class="auth-brand">
+<img class="auth-logo" src="logo.png" alt="Sampaguita logo" width="56" height="56">
+<div><span class="eyebrow">${k === 's' ? 'RESTRICTED ADMINISTRATIVE ACCESS' : 'TENANT ACCESS'}</span>
+<h1>${k === 's' ? 'Owner / Manager' : 'Tenant sign in'}</h1></div>
+</div>
+<p class="auth-desc">${k === 's' ? 'Authorized owner and manager accounts only.' : 'Sign in with the login the owner gave you.'}</p>
+<label>Login<input name="username" required placeholder="Enter your login" autocomplete="username"></label>
+<label>Password<input name="password" type="password" required placeholder="Enter your password" autocomplete="current-password"></label>
+<div class="row"><button class="btn">Sign in</button></div>
+<div class="auth-hint"><strong>Welcome back to Sampaguita</strong><br><small>${k === 's' ? 'Reservations, payments and receipts are logged under your session. Always sign out on a shared device.' : 'You can view your room, bills and receipts here.'}</small></div>
 </form>
-<p class="hint">Forgot your password? Ask the owner to reset it.<br>${k === 's' ? 'Demo: owner / owner123 or manager / manager123.' : 'Demo: maria / tenant123.'} <button type="button" class="link" data-act="reset">Reset demo data</button></p></div>`;// [S10.6] dashboard frame (sidebar + top bar with 🔔 bell + content). bell = {n, href}
+<p class="hint">Forgot your password? Ask the owner to reset it.<br></p></div>`;// [S10.6] dashboard frame (sidebar + top bar with 🔔 bell + content). bell = {n, href}
 const dash = (who, role, keys, cur, html, sub, out, bell) => `<div class="shell"><aside class="side"><div class="logo-ring"><img src="logo.png" alt="Sampaguita logo" width="108" height="108"></div><p class="brand-name">Sampaguita</p><p class="brand-sub">${sub}</p><nav aria-label="Sections">${keys.map(k => `<a href="#${k}" class="${k === cur ? 'on' : ''}"><span class="ic">${ICON[k] || '•'}</span> ${L[k]}</a>`).join('')}</nav><button type="button" class="signout" data-act="${out}">&#x238B; Sign out</button></aside><div class="mainwrap"><div class="topbar"><a class="bell" href="#${bell.href}" title="Notifications">🔔${bell.n ? `<i>${bell.n}</i>` : ''}</a><div class="chip"><b>${esc(who)}</b><small>${role}</small></div><span class="avatar">${AVATAR}</span></div><main>${html}</main></div></div>`;
 
 /* ===== [S11] ROUTER ================================================= */
