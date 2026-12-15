@@ -16,7 +16,7 @@ C1 COLORS + BASE(variables are used everywhere)
   --b: #4f7fa8;
   --a: #b98225;
   --r: #b5524d;
-  ---gbg: #e3f0e6;
+  --gbg: #e3f0e6;
   --bbg: #e4eef6;
   --abg: #f7ebcf;
   --rbg: #f6e0dd;
@@ -51,7 +51,7 @@ h2{
   margin: 26px 0 10px;
 }
 .sub{
-  color: var(--nute);
+  color: var(--mute);
   margin: 2px 0 16px;
   max-width: 62ch;
 }
@@ -399,62 +399,126 @@ S10
   text-align: center;
 }
 /*C4*/
+body.auth{
+  background: radial-gradient(circle at top right, var(--gbg) 0%, var(--accent-ink) 50%);
+  min-height: 100vh;
+}
 .authwrap{
-  max-width: 480px;
+  max-width: 440px;
   margin: 0 auto;
-  padding: 20px 16px 40px
+  padding: 28px 16px 40px;
+  font-family: 'DM Sans', system-ui, sans-serif
 }
 .back{
   display: inline-block;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
   color: var(--sage);
-  font: 600 .9rem var(--serif)
-}
-.auth-logo{
-  display: block;
-  width: 190px;
-  height: 190px;
-  object-fit: contain;
-  background: #fff;
-  border-radius: 34px;
-  padding: 8px;
-  margin: 0 auto -70px;
-  position: relative
+  font: 700 .85rem 'DM sans', sans-serif, (--serif);
+  text-decoration: none;
 }
 .auth-card{
   display: block;
-  background: #fffbe9;
-  padding:84px 34px 26px}
+  background: #fff;
+  border: 1px solid #E3EAE3;
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: 0 20px 55px rgba(31,65,43,.09)
+}
+.auth-brand{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px
+}
+.auth-logo{
+  display: block;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  margin: 0;
+  padding: 4px;
+  object-fit: contain;
+  background: #EBF3EC;
+  border-radius: 50%
+}
+.eyebrow{
+  display: block;
+  margin-bottom: 4px;
+  color: #4A7C59;
+  font: 800 9px 'DM Sans', sans-serif;
+  letter-spacing: 1.7px;
+  text-transform: uppercase
+}
 .auth-card h1{
-  font: 600 1rem var(--serif);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  text-align: center;
-  color: var(--ink);
-  margin: 0 0 18px
+  margin: 0;
+  font: 800 22px/1.2 'Manrope', sans-serif;
+  letter-spacing: -.4px;
+  text-transform: none;
+  text-align: left;
+  color: #244b33
+}
+.auth-desc{
+  margin: 0 0 20px;
+  color: #718076;
+  font-size: 12.5px
 }
 .auth-card label{
   display: grid;
-  grid-template-columns: 110px 1fr;
-  align-items: center;
-  gap: 10px;
-  font: 500 1.15rem ui-monospace, Consolas,'Courier New',monospace;
-  margin-bottom: 16px
+  grid-template-columns: 1fr;
+  gap: 5px;
+  margin: 0 0 14px;
+  font: 700 11px 'DM Sans', sans-serif;
+  color: #4f5f55
 }
 .auth-card input{
+  height: 42px;
   margin: 0;
-  height: 46px;
-  border: 3px solid #1b1b1b;
-  border-radius: 12px;
-  background: #00c9b0
+  padding: 8px 11px;
+  border: 1px solid #dfe7e0;
+  border-radius: 9px;
+  background: #fff;
+  font: 13px 'DM Sans', sans-serif;
+  transition: border-color .15s, box-shadow .15s
+}
+.auth-card input:focus{
+  border-color: #4A7C59;
+  box-shadow: 0 0 0 3px rgba(74,124,89,.09);
+  outline: none
+}
+.auth-card .row{
+  display: block;
+  margin-top: 4px
+}
+.auth-card .btn{
+  width: 100%;
+  padding: 11px;
+  background: #2D5A3C;
+  border-color: #2D5A3C;
+  border-radius: 10px;
+  font-weight: 700
+}
+.auth-card .btn:hover{
+  background: #234b31
+}
+.auth-hint{
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #EBF3EC;
+  color: #2D5A3C;
+  font-size: 11.5px;
+  line-height: 1.5
 }
 .hint{
-  color: var(--mute);
-  font-size: .85rem;
-  margin: 12px 0 0;
-  text-align: right
+  margin: 14px 0 0;
+  text-align: center;
+  color: #718076;
+  font-size: .85rem
 }
-
+.hint .link{
+  color: #2D5A3C;
+  font-weight: 700
+}
 /* C5  */
 .top{
   display: flex;
@@ -836,30 +900,30 @@ select:focus-visible{
 }
 /*C12 */
 @media (max-width:560px){
-.mark{
-  width: 72px;
-  height: 72px;
-  left: 10px
-}
-.mark img{
-  width: 62px;
-  height: 62px
-}
-.band nav{
-  margin-left: 86px
-}
-.titlebar{
-  padding: 6px 14px 16px 14px
-}
-.titlebar h1{
-  letter-spacing: .14em
-}
-.auth-card label{
-  grid-template-columns: 1fr
-}
-main.pub{
-  padding-top: 60px
-}
+  .mark{
+    width: 72px;
+    height: 72px;
+    left: 10px
+  }
+  .mark img{
+    width: 62px;
+    height: 62px
+  }
+  .band nav{
+    margin-left: 86px
+  }
+  .titlebar{
+    padding: 6px 14px 16px 14px
+  }
+  .titlebar h1{
+    letter-spacing: .14em
+  }
+  main.pub{
+    padding-top: 60px
+  }
+  .auth-card{
+    padding: 24px 18px
+  }
 }
 /* C13 S9*/
 .toolbar{
