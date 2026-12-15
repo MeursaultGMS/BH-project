@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2D5A3C">
+  <meta name="description" content="Sampaguita Admin-Only Boarding House Management System">
+  <title>Sampaguita | Admin Management Portal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       ADMIN AUTHENTICATION GATE (EXCLUSIVE ACCESS)
+  ========================================================== -->
+  <div class="auth-gate" id="authGate">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <svg class="brand-logo" viewBox="0 0 48 48" aria-label="Sampaguita flower logo" role="img">
+          <circle cx="24" cy="24" r="22" fill="#EBF3EC" stroke="#2D5A3C" stroke-width="1.5"/>
+          <g fill="#2D5A3C">
+            <ellipse cx="24" cy="13" rx="5" ry="10"/>
+            <ellipse cx="24" cy="35" rx="5" ry="10"/>
+            <ellipse cx="13" cy="24" rx="10" ry="5"/>
+            <ellipse cx="35" cy="24" rx="10" ry="5"/>
+          </g>
+          <g fill="#4A7C59">
+            <ellipse cx="16.2" cy="16.2" rx="4" ry="8" transform="rotate(-45 16.2 16.2)"/>
+            <ellipse cx="31.8" cy="31.8" rx="4" ry="8" transform="rotate(-45 31.8 31.8)"/>
+            <ellipse cx="31.8" cy="16.2" rx="4" ry="8" transform="rotate(45 31.8 16.2)"/>
+            <ellipse cx="16.2" cy="31.8" rx="4" ry="8" transform="rotate(45 16.2 31.8)"/>
+          </g>
+          <circle cx="24" cy="24" r="4" fill="#C26D4A"/>
+        </svg>
+        <div>
+          <span class="eyebrow">RESTRICTED ADMINISTRATIVE ACCESS</span>
+          <h1>Sampaguita Admin Portal</h1>
+        </div>
+      </div>
+
+      <p class="auth-desc">Authorized administrators only. Tenant self-login and public registration are disabled.</p>
+
+      <form id="adminLoginForm" class="stack-list" autocomplete="on">
+        <div class="form-group">
+          <label for="loginUsername">Administrator Username *</label>
+          <input id="loginUsername" type="text" required placeholder="Enter admin username" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Administrator Password *</label>
+          <div class="password-field" style="position:relative;display:flex;align-items:center;">
+            <input id="loginPassword" type="password" required placeholder="Enter admin password" autocomplete="current-password" style="padding-right:62px;">
+            <button type="button" class="password-toggle" data-toggle-pass="loginPassword" aria-label="Show password" style="position:absolute;right:8px;padding:4px 8px;border:1px solid #E3EAE3;border-radius:7px;background:#EBF3EC;color:#2D5A3C;font-size:10.5px;font-weight:700;">Show</button>
+          </div>
+        </div>
+        <div class="auth-error" id="loginError" hidden></div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In to Admin Workspace</button>
+      </form>
+      
+<div class="auth-hint">
+        <strong>Welcome back to Sampaguita Management</strong>
+        <br><small>All tenant applications, sub-meter readings, and payment receipts are logged under your active administrator session. Always sign out when using a shared device.</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PROTECTED ADMIN WORKSPACE
+  ========================================================== -->
+  <div id="adminWorkspace" hidden>
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 48 48" aria-label="Sampaguita flower logo" role="img">
+          <circle cx="24" cy="24" r="22" fill="#EBF3EC" stroke="#2D5A3C" stroke-width="1.5"/>
+          <g fill="#2D5A3C">
+            <ellipse cx="24" cy="13" rx="5" ry="10"/>
+            <ellipse cx="24" cy="35" rx="5" ry="10"/>
+            <ellipse cx="13" cy="24" rx="10" ry="5"/>
+            <ellipse cx="35" cy="24" rx="10" ry="5"/>
+          </g>
+          <g fill="#4A7C59">
+            <ellipse cx="16.2" cy="16.2" rx="4" ry="8" transform="rotate(-45 16.2 16.2)"/>
+            <ellipse cx="31.8" cy="31.8" rx="4" ry="8" transform="rotate(-45 31.8 31.8)"/>
+            <ellipse cx="31.8" cy="16.2" rx="4" ry="8" transform="rotate(45 31.8 16.2)"/>
+            <ellipse cx="16.2" cy="31.8" rx="4" ry="8" transform="rotate(45 16.2 31.8)"/>
+          </g>
+          <circle cx="24" cy="24" r="4" fill="#C26D4A"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">Sampaguita</span>
+          <span class="brand-subtitle">Admin Control</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn btn-outline btn-sm" id="mobileNotifBtn" aria-label="Notifications">
+          🔔 <span class="badge-pill" id="mobileNotifCount" hidden>0</span>
+        </button>
+        <button class="btn btn-outline btn-sm" id="mobileSidebarToggle" aria-label="Toggle navigation" aria-expanded="false">☰ Menu</button>
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a href="#overview" class="brand" data-nav="overview">
+            <svg class="brand-logo" viewBox="0 0 48 48" aria-label="Sampaguita flower logo" role="img">
+              <circle cx="24" cy="24" r="22" fill="#EBF3EC" stroke="#2D5A3C" stroke-width="1.5"/>
+              <g fill="#2D5A3C">
+                <ellipse cx="24" cy="13" rx="5" ry="10"/>
+                <ellipse cx="24" cy="35" rx="5" ry="10"/>
+                <ellipse cx="13" cy="24" rx="10" ry="5"/>
+                <ellipse cx="35" cy="24" rx="10" ry="5"/>
+              </g>
+              <g fill="#4A7C59">
+                <ellipse cx="16.2" cy="16.2" rx="4" ry="8" transform="rotate(-45 16.2 16.2)"/>
+                <ellipse cx="31.8" cy="31.8" rx="4" ry="8" transform="rotate(-45 31.8 31.8)"/>
+                <ellipse cx="31.8" cy="16.2" rx="4" ry="8" transform="rotate(45 31.8 16.2)"/>
+                <ellipse cx="16.2" cy="31.8" rx="4" ry="8" transform="rotate(45 16.2 31.8)"/>
+              </g>
+              <circle cx="24" cy="24" r="4" fill="#C26D4A"/>
+            </svg>
+            <div class="brand-text">
+              <span class="brand-title">Sampaguita</span>
+              <span class="brand-subtitle">Admin-Only System</span>
+            </div>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Administrator sections">
+          <span class="nav-group-label">CORE OPERATIONS</span>
+          <button class="nav-item active" data-section="overview">
+            <span>📊 Dashboard Overview</span>
+          </button>
+          <button class="nav-item" data-section="applications">
+            <span>📋 Tenant Applications</span>
+            <span class="nav-count alert" id="navPendingApps" hidden>0</span>
+          </button>
+          <button class="nav-item" data-section="tenants">
+            <span>👥 Tenant Management</span>
+            <span class="nav-count" id="navActiveTenants">0</span>
+          </button>
+          <button class="nav-item" data-section="rooms">
+            <span>🛏️ Room Management</span>
+            <span class="nav-count" id="navAvailRooms">0</span>
+          </button>
+
+          <span class="nav-group-label">FINANCE &amp; RECORDS</span>
+          <button class="nav-item" data-section="payments">
+            <span>💳 Payment Management</span>
+            <span class="nav-count alert" id="navOverdueCount" hidden>0</span>
+          </button>
+          <button class="nav-item" data-section="history">
+            <span>🧾 Payment History</span>
+          </button>
+          <button class="nav-item" data-section="records">
+            <span>📁 Rental Records</span>
+          </button>
+          <button class="nav-item" data-section="reports">
+            <span>📈 Reports &amp; Analytics</span>
+          </button>
+
+          <span class="nav-group-label">ADMINISTRATION</span>
+          <button class="nav-item" data-section="notifications">
+            <span>🔔 Notifications Center</span>
+            <span class="nav-count alert" id="navUnreadNotifs" hidden>0</span>
+          </button>
+          <button class="nav-item" data-section="announcements">
+            <span>📢 Announcements &amp; Caretaker</span>
+          </button>
+          <button class="nav-item" data-section="settings">
+            <span>⚙️ System Settings</span>
+          </button>
+          <button class="nav-item" data-section="profile">
+            <span>🛡️ Admin Profile &amp; Security</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="admin-session-box">
+            <div>
+              <strong id="sidebarAdminName">System Administrator</strong>
+              <p id="sidebarAdminRole">Role: Super Admin</p>
+            </div>
+            <button class="btn btn-danger-outline btn-xs btn-block" id="sidebarLogoutBtn">Logout</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="main-content">
+        <div class="topbar">
+          <div class="topbar-title">
+            <span class="eyebrow" id="pageEyebrow">ADMIN-ONLY BOARDING HOUSE MANAGEMENT</span>
+            <h1 id="pageTitle">Dashboard Overview</h1>
+          </div>
+
+          <div class="topbar-actions">
+            <span class="billing-cycle-pill">Billing Cycle: <strong id="billingPeriod">—</strong></span>
+
+            <!-- Notification Bell Dropdown Trigger -->
+            <div class="notif-wrapper">
+              <button class="btn btn-outline btn-sm notif-bell-btn" id="headerNotifBtn" aria-label="Open notifications">
+                🔔 Notifications
+                <span class="notif-pill" id="headerNotifCount" hidden>0</span>
+              </button>
+              <div class="notif-dropdown" id="notifDropdown" hidden>
+                <div class="notif-dropdown-header">
+                  <strong>Admin Notifications</strong>
+                  <button class="btn btn-xs btn-outline" id="dropdownMarkAllReadBtn">Mark All Read</button>
+                </div>
+                <div class="notif-dropdown-list" id="notifDropdownList"></div>
+                <div class="notif-dropdown-footer">
+                  <button class="btn btn-xs btn-primary btn-block" data-jump="notifications">Open Full Notification Center</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-outline btn-sm" id="quickAddAppBtn">+ New Application</button>
+            <button class="btn btn-primary btn-sm" id="quickAddTenantBtn">+ Add Tenant</button>
+            <button class="btn btn-danger-outline btn-sm" id="headerLogoutBtn">Logout</button>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             1. DASHBOARD OVERVIEW
+        ========================================================== -->
+        <section class="panel-section active" id="section-overview">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">Active Tenants</span>
+              <strong class="kpi-value" id="kpiTotalTenants">0</strong>
+              <span class="kpi-sub" id="kpiTenantSub">0 archived former tenants</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Room Occupancy</span>
+              <strong class="kpi-value" id="kpiOccupancyRate">0%</strong>
+              <span class="kpi-sub" id="kpiRoomsSub">0 available · 0 occupied</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Payments Collected</span>
+              <strong class="kpi-value" id="kpiCollected">₱0.00</strong>
+              <span class="kpi-sub" id="kpiOutstandingSub">₱0.00 outstanding balance</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Applications Queue</span>
+              <strong class="kpi-value" id="kpiPendingApps">0</strong>
+              <span class="kpi-sub" id="kpiAppsSub">0 approved · 0 declined</span>
+            </article>
+          </div>
+
+          <div class="overview-split">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Room Status Summary</h3>
+                  <p>Live room capacity and availability distribution</p>
+                </div>
+                <button class="btn btn-outline btn-sm" data-jump="rooms">Manage Rooms →</button>
+              </div>
+              <div class="card-body" id="overviewRoomsList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Recent Tenant Applications</h3>
+                  <p>Admin-logged applications awaiting review</p>
+                </div>
+                <button class="btn btn-outline btn-sm" data-jump="applications">Review Queue →</button>
+              </div>
+              <div class="card-body" id="overviewAppsList"></div>
+            </div>
+          </div>
+
+          <div class="overview-split">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Unpaid &amp; Overdue Balances</h3>
+                  <p>Accounts requiring payment verification</p>
+                </div>
+                <button class="btn btn-outline btn-sm" data-jump="payments">Payment Ledger →</button>
+              </div>
+              <div class="card-body" id="overviewBalancesList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>System Announcements &amp; Alerts</h3>
+                  <p>Latest internal operational notices</p>
+                </div>
+                <button class="btn btn-outline btn-sm" data-jump="announcements">Manage Notices →</button>
+              </div>
+              <div class="card-body" id="overviewAnnouncementsList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             2. TENANT APPLICATION MANAGEMENT
+        ========================================================== -->
+        <section class="panel-section" id="section-applications">
+          <div class="section-toolbar">
+            <div class="filter-tabs" id="appFilterTabs">
+              <button class="filter-chip active" data-app-filter="all">All Applications</button>
+              <button class="filter-chip" data-app-filter="Pending">Pending</button>
+              <button class="filter-chip" data-app-filter="Under Review">Under Review</button>
+              <button class="filter-chip" data-app-filter="Approved">Approved</button>
+              <button class="filter-chip" data-app-filter="Declined">Declined</button>
+            </div>
+            <div class="toolbar-actions">
+              <input type="search" id="appSearchInput" class="search-input" placeholder="Search applicant, contact, room..." aria-label="Search applications">
+              <button class="btn btn-primary btn-sm" id="openNewAppModalBtn">+ Record Application</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Applicant Details</th>
+                    <th>Preferred Room / Unit</th>
+                    <th>Application Date</th>
+                    <th>Target Move-In</th>
+                    <th>Status</th>
+                    <th>Internal Notes</th>
+                    <th>Admin Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="applicationsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             3. TENANT MANAGEMENT
+        ========================================================== -->
+        <section class="panel-section" id="section-tenants">
+          <div class="section-toolbar">
+            <div class="filter-tabs" id="tenantFilterTabs">
+              <button class="filter-chip active" data-tenant-filter="Active">Active Tenants</button>
+              <button class="filter-chip" data-tenant-filter="Archived">Archived Former Tenants</button>
+              <button class="filter-chip" data-tenant-filter="all">All Records</button>
+            </div>
+            <div class="toolbar-actions">
+              <input type="search" id="tenantSearchInput" class="search-input" placeholder="Search tenant name, room, phone..." aria-label="Search tenants">
+              <button class="btn btn-primary btn-sm" id="openAddTenantModalBtn">+ Add New Tenant</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tenant Information</th>
+                    <th>Assigned Room</th>
+                    <th>Move-In / Move-Out</th>
+                    <th>Monthly Rent</th>
+                    <th>Rental Status</th>
+                    <th>Balance</th>
+                    <th>Admin Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tenantsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             4. ROOM MANAGEMENT
+        ========================================================== -->
+        <section class="panel-section" id="section-rooms">
+          <div class="section-toolbar">
+            <div class="filter-tabs" id="roomStatusFilterTabs">
+              <button class="filter-chip active" data-room-status="all">All Rooms</button>
+              <button class="filter-chip" data-room-status="Available">Available</button>
+              <button class="filter-chip" data-room-status="Occupied">Occupied</button>
+              <button class="filter-chip" data-room-status="Reserved">Reserved</button>
+              <button class="filter-chip" data-room-status="Under Maintenance">Under Maintenance</button>
+            </div>
+            <div class="toolbar-actions">
+              <input type="search" id="roomSearchInput" class="search-input" placeholder="Search room number or type..." aria-label="Search rooms">
+              <button class="btn btn-primary btn-sm" id="openAddRoomModalBtn">+ Add Room</button>
+            </div>
+          </div>
+
+          <div class="rooms-admin-grid" id="roomsAdminGrid"></div>
+        </section>
+
+        <!-- =========================================================
+             5. PAYMENT MANAGEMENT (LEDGER & VERIFICATION)
+        ========================================================== -->
+        <section class="panel-section" id="section-payments">
+          <div class="section-toolbar">
+            <div class="filter-tabs" id="paymentFilterTabs">
+              <button class="filter-chip active" data-pay-filter="all">All Accounts</button>
+              <button class="filter-chip" data-pay-filter="Paid">Paid</button>
+              <button class="filter-chip" data-pay-filter="Pending">Pending</button>
+              <button class="filter-chip" data-pay-filter="Partially Paid">Partially Paid</button>
+              <button class="filter-chip" data-pay-filter="Overdue">Overdue</button>
+            </div>
+            <div class="toolbar-actions">
+              <input type="search" id="paymentSearchInput" class="search-input" placeholder="Filter by tenant or room..." aria-label="Filter payments by tenant">
+              <input type="date" id="paymentDateFilter" class="search-input" style="width:155px;" aria-label="Filter by due date">
+              <button class="btn btn-primary btn-sm" id="openRecordPaymentModalBtn">+ Record Payment</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tenant &amp; Room</th>
+                    <th>Rent + Electric</th>
+                    <th>Total Billed</th>
+                    <th>Amount Paid</th>
+                    <th>Unpaid Balance</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="paymentsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             6. PAYMENT HISTORY (VERIFIED TRANSACTIONS & RECEIPTS)
+        ========================================================== -->
+        <section class="panel-section" id="section-history">
+          <div class="section-toolbar">
+            <div class="toolbar-actions">
+              <input type="search" id="historySearchInput" class="search-input" placeholder="Search receipt #, tenant, method..." aria-label="Search payment history">
+              <input type="date" id="historyDateFrom" class="search-input" style="width:150px;" title="From Date">
+              <input type="date" id="historyDateTo" class="search-input" style="width:150px;" title="To Date">
+              <button class="btn btn-outline btn-sm" id="clearHistoryFilterBtn">Clear Filters</button>
+            </div>
+            <button class="btn btn-primary btn-sm" id="openRecordPaymentHistoryBtn">+ Record Payment</button>
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Receipt #</th>
+                    <th>Payment Date</th>
+                    <th>Tenant &amp; Room</th>
+                    <th>Amount Paid</th>
+                    <th>Method &amp; Ref</th>
+                    <th>Verified By</th>
+                    <th>Status</th>
+                    <th>Receipt</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             7. RENTAL RECORDS (LEASE / OCCUPANCY LOGS)
+        ========================================================== -->
+        <section class="panel-section" id="section-records">
+          <div class="section-toolbar">
+            <div class="filter-tabs" id="recordsFilterTabs">
+              <button class="filter-chip active" data-record-filter="all">All Rental Records</button>
+              <button class="filter-chip" data-record-filter="Active">Active Leases</button>
+              <button class="filter-chip" data-record-filter="Completed">Completed / Moved Out</button>
+            </div>
+            <input type="search" id="recordsSearchInput" class="search-input" placeholder="Search rental records..." aria-label="Search rental records">
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Record ID</th>
+                    <th>Tenant Name</th>
+                    <th>Room / Unit</th>
+                    <th>Move-In Date</th>
+                    <th>Move-Out Date</th>
+                    <th>Monthly Rate</th>
+                    <th>Deposit Status</th>
+                    <th>Lease Status</th>
+                  </tr>
+                </thead>
+                <tbody id="rentalRecordsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             8. REPORTS AND ANALYTICS
+        ========================================================== -->
+        <section class="panel-section" id="section-reports">
+          <div class="section-toolbar">
+            <div>
+              <strong>Live Operational &amp; Financial Analytics</strong>
+              <span class="kpi-sub" style="display:block;">Calculated directly from stored rooms, tenants, applications, and verified payment records.</span>
+            </div>
+            <button class="btn btn-primary btn-sm" id="exportReportBtn">Export JSON Report</button>
+          </div>
+
+          <div class="kpi-grid" id="reportMetricsGrid"></div>
+
+          <div class="overview-split">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Monthly Income Report</h3>
+                  <p>Verified payment collections grouped by month</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Month</th>
+                        <th>Transactions</th>
+                        <th>Collected Income</th>
+                      </tr>
+                    </thead>
+                    <tbody id="monthlyIncomeTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Occupancy &amp; Application Breakdown</h3>
+                  <p>Room capacity utilization and application outcomes</p>
+                </div>
+              </div>
+              <div class="card-body" id="occupancyStatsBody"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             9. NOTIFICATIONS CENTER
+        ========================================================== -->
+        <section class="panel-section" id="section-notifications">
+          <div class="section-toolbar">
+            <div class="filter-tabs" id="notifCategoryTabs">
+              <button class="filter-chip active" data-notif-cat="all">All Notifications</button>
+              <button class="filter-chip" data-notif-cat="Applications">Applications</button>
+              <button class="filter-chip" data-notif-cat="Payments">Payments</button>
+              <button class="filter-chip" data-notif-cat="Tenants">Tenants</button>
+              <button class="filter-chip" data-notif-cat="Rooms">Rooms</button>
+              <button class="filter-chip" data-notif-cat="System">System</button>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-outline btn-sm" id="markAllNotifsReadBtn">Mark All as Read</button>
+              <button class="btn btn-danger-outline btn-sm" id="clearReadNotifsBtn">Clear Read</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body stack-list" id="notificationsFullList"></div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             10. ANNOUNCEMENTS & CARETAKER LOG
+        ========================================================== -->
+        <section class="panel-section" id="section-announcements">
+          <div class="rules-admin-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>System &amp; House Announcements</h3>
+                  <p>Publish internal notices and trigger admin alerts</p>
+                </div>
+                <button class="btn btn-primary btn-sm" id="openNewAnnouncementModalBtn">+ Post Announcement</button>
+              </div>
+              <div class="card-body stack-list" id="announcementsList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>House Policies &amp; Caretaker Notes</h3>
+                  <p>Boarding house operational rules</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <form id="rulesSettingsForm" class="stack-list">
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="quietHoursInput">Quiet Hours</label>
+                      <input id="quietHoursInput" type="text" placeholder="e.g., 10:00 PM – 6:00 AM">
+                    </div>
+                    <div class="form-group">
+                      <label for="visitorHoursInput">Visitor Hours</label>
+                      <input id="visitorHoursInput" type="text" placeholder="e.g., 8:00 AM – 8:00 PM">
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="minStayInput">Minimum Stay</label>
+                      <input id="minStayInput" type="text" placeholder="e.g., 3 Months">
+                    </div>
+                    <div class="form-group">
+                      <label for="meterDayInput">Sub-Meter Reading Day</label>
+                      <input id="meterDayInput" type="text" placeholder="e.g., Every 25th of the month">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="caretakerNotesInput">Caretaker Instructions</label>
+                    <textarea id="caretakerNotesInput" rows="4" placeholder="Internal instructions for caretaker..."></textarea>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-sm">Save Policies</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             11. SYSTEM SETTINGS
+        ========================================================== -->
+        <section class="panel-section" id="section-settings">
+          <div class="overview-split">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Billing &amp; Property Configuration</h3>
+                  <p>Global utility rates and due date rules</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <form id="systemSettingsForm" class="stack-list">
+                  <div class="form-group">
+                    <label for="settingPropertyName">Boarding House Name *</label>
+                    <input id="settingPropertyName" type="text" required>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="settingKwhRate">Electricity Rate per kWh (₱) *</label>
+                      <input id="settingKwhRate" type="number" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="settingDueDay">Monthly Rent Due Day (1–28) *</label>
+                      <input id="settingDueDay" type="number" min="1" max="28" required>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="settingAddress">Property Address</label>
+                    <input id="settingAddress" type="text">
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-sm">Save System Settings</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Database Backup &amp; Maintenance</h3>
+                  <p>Export or reset local administrative storage</p>
+                </div>
+              </div>
+              <div class="card-body stack-list">
+                <p class="kpi-sub">All records are stored securely in your browser storage. Export regular JSON backups for safekeeping.</p>
+                <button type="button" class="btn btn-outline btn-sm" id="backupJsonBtn">Download Full Database Backup (.json)</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="resetDatabaseBtn">Reset All Records to Clean Slate</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             12. ADMIN PROFILE & ROLE-BASED ACCESS CONTROL
+        ========================================================== -->
+        <section class="panel-section" id="section-profile">
+          <div class="overview-split">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Administrator Profile &amp; Credentials</h3>
+                  <p>Update login username, display name, and hashed password</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <form id="adminProfileForm" class="stack-list">
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="profileFullName">Full Name *</label>
+                      <input id="profileFullName" type="text" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="profileUsername">Admin Username *</label>
+                      <input id="profileUsername" type="text" required>
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="profileEmail">Admin Email *</label>
+                      <input id="profileEmail" type="email" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="profileRole">Access Role</label>
+                      <input id="profileRole" type="text" readonly>
+                    </div>
+                  </div>
+                  <hr style="border:0;border-top:1px solid var(--line);width:100%;">
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="profileNewPassword">New Password (leave blank to keep current)</label>
+                      <div class="password-field" style="position:relative;display:flex;align-items:center;">
+                        <input id="profileNewPassword" type="password" minlength="8" placeholder="Min. 8 characters" style="padding-right:62px;">
+                        <button type="button" class="password-toggle" data-toggle-pass="profileNewPassword" aria-label="Show password" style="position:absolute;right:8px;padding:4px 8px;border:1px solid #E3EAE3;border-radius:7px;background:#EBF3EC;color:#2D5A3C;font-size:10.5px;font-weight:700;">Show</button>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label for="profileConfirmPassword">Confirm New Password</label>
+                      <div class="password-field" style="position:relative;display:flex;align-items:center;">
+                        <input id="profileConfirmPassword" type="password" placeholder="Repeat new password" style="padding-right:62px;">
+                        <button type="button" class="password-toggle" data-toggle-pass="profileConfirmPassword" aria-label="Show password" style="position:absolute;right:8px;padding:4px 8px;border:1px solid #E3EAE3;border-radius:7px;background:#EBF3EC;color:#2D5A3C;font-size:10.5px;font-weight:700;">Show</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-sm">Update Admin Credentials</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Role-Based Access Control (RBAC)</h3>
+                  <p>Authorized administrative staff accounts</p>
+                </div>
+                <button class="btn btn-outline btn-sm" id="openAddStaffModalBtn">+ Add Admin Role</button>
+              </div>
+              <div class="card-body stack-list">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Name &amp; Username</th>
+                        <th>Role</th>
+                        <th>Permissions</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminUsersTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALS
+  ========================================================== -->
+
+  <!-- 1. Add / Edit Room Modal -->
+  <div class="modal-backdrop" id="roomModal" role="dialog" aria-modal="true" aria-labelledby="roomModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="roomModalTitle">Add New Room</h3>
+        <button type="button" class="modal-close" data-close-modal="roomModal" aria-label="Close">×</button>
+      </div>
+      <form id="roomForm">
+        <div class="modal-body">
+          <input type="hidden" id="roomIdInput">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="roomNumberInput">Room Number / Name *</label>
+              <input id="roomNumberInput" required placeholder="e.g., Room 101">
+            </div>
+            <div class="form-group">
+              <label for="roomCategoryInput">Room Type / Category *</label>
+              <select id="roomCategoryInput" required>
+                <option value="Solo Private">Solo Private</option>
+                <option value="Twin Sharing">Twin Sharing</option>
+                <option value="4-Bed Dormitory">4-Bed Dormitory</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="roomCapacityInput">Max Bed Capacity *</label>
+              <input id="roomCapacityInput" type="number" min="1" max="12" value="1" required>
+            </div>
+            <div class="form-group">
+              <label for="roomRateInput">Monthly Rate per Tenant (₱) *</label>
+              <input id="roomRateInput" type="number" min="0" step="0.01" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="roomStatusInput">Room Status *</label>
+            <select id="roomStatusInput" required>
+              <option value="Available">Available</option>
+              <option value="Occupied">Occupied</option>
+              <option value="Reserved">Reserved</option>
+              <option value="Under Maintenance">Under Maintenance</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="roomNotesInput">Room Amenities / Notes</label>
+            <textarea id="roomNotesInput" rows="2" placeholder="Aircon, private CR, sub-meter ID..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="roomModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Room</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Add / Edit Tenant Modal -->
+  <div class="modal-backdrop" id="tenantModal" role="dialog" aria-modal="true" aria-labelledby="tenantModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="tenantModalTitle">Add New Tenant</h3>
+        <button type="button" class="modal-close" data-close-modal="tenantModal" aria-label="Close">×</button>
+      </div>
+      <form id="tenantForm">
+        <div class="modal-body">
+          <input type="hidden" id="tenantIdInput">
+          <input type="hidden" id="tenantSourceAppId">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="tenantNameInput">Full Name *</label>
+              <input id="tenantNameInput" required>
+            </div>
+            <div class="form-group">
+              <label for="tenantPhoneInput">Contact Number *</label>
+              <input id="tenantPhoneInput" type="text" required>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="tenantEmailInput">Email Address</label>
+              <input id="tenantEmailInput" type="email">
+            </div>
+            <div class="form-group">
+              <label for="tenantEmergencyInput">Emergency Contact *</label>
+              <input id="tenantEmergencyInput" required placeholder="Name & Phone">
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="tenantRoomSelect">Assign Room *</label>
+              <select id="tenantRoomSelect" required></select>
+            </div>
+            <div class="form-group">
+              <label for="tenantBedLabelInput">Bed / Slot Label</label>
+              <input id="tenantBedLabelInput" placeholder="e.g., Bed A">
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="tenantMoveInInput">Move-In Date *</label>
+              <input id="tenantMoveInInput" type="date" required>
+            </div>
+            <div class="form-group">
+              <label for="tenantMoveOutInput">Move-Out Date (Optional)</label>
+              <input id="tenantMoveOutInput" type="date">
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="tenantRentInput">Monthly Rent (₱) *</label>
+              <input id="tenantRentInput" type="number" min="0" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="tenantDepositInput">Security Deposit Status</label>
+              <select id="tenantDepositInput">
+                <option value="Pending">Pending</option>
+                <option value="Partial">Partial</option>
+                <option value="Paid (Full)">Paid (Full)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="tenantPrevKwhInput">Previous Meter (kWh)</label>
+              <input id="tenantPrevKwhInput" type="number" min="0" step="0.01" value="0">
+            </div>
+            <div class="form-group">
+              <label for="tenantCurrKwhInput">Current Meter (kWh)</label>
+              <input id="tenantCurrKwhInput" type="number" min="0" step="0.01" value="0">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="tenantDueDateInput">Next Payment Due Date *</label>
+            <input id="tenantDueDateInput" type="date" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="tenantModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Tenant Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Record Application Modal (Admin Entered) -->
+  <div class="modal-backdrop" id="applicationModal" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="appModalTitle">Record Tenant Application</h3>
+        <button type="button" class="modal-close" data-close-modal="applicationModal" aria-label="Close">×</button>
+      </div>
+      <form id="applicationForm">
+        <div class="modal-body">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="appNameInput">Applicant Full Name *</label>
+              <input id="appNameInput" required>
+            </div>
+            <div class="form-group">
+              <label for="appPhoneInput">Mobile Number *</label>
+              <input id="appPhoneInput" type="text" required>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="appEmailInput">Email Address</label>
+              <input id="appEmailInput" type="email">
+            </div>
+            <div class="form-group">
+              <label for="appAffiliationInput">School or Workplace *</label>
+              <input id="appAffiliationInput" required>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="appRoomSelect">Preferred Room *</label>
+              <select id="appRoomSelect" required></select>
+            </div>
+            <div class="form-group">
+              <label for="appMoveInInput">Target Move-In Date *</label>
+              <input id="appMoveInInput" type="date" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="appStatusSelect">Initial Application Status</label>
+            <select id="appStatusSelect">
+              <option value="Pending">Pending</option>
+              <option value="Under Review">Under Review</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="appNotesInput">Internal Admin Notes</label>
+            <textarea id="appNotesInput" rows="2" placeholder="Document verification, interview notes..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="applicationModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Review / Decision Modal for Applications -->
+  <div class="modal-backdrop" id="reviewAppModal" role="dialog" aria-modal="true" aria-labelledby="reviewAppTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="reviewAppTitle">Review Tenant Application</h3>
+        <button type="button" class="modal-close" data-close-modal="reviewAppModal" aria-label="Close">×</button>
+      </div>
+      <form id="reviewAppForm">
+        <div class="modal-body">
+          <input type="hidden" id="reviewAppIdInput">
+          <div id="reviewAppDetailsBox" class="info-box"></div>
+          <div class="form-group">
+            <label for="reviewAppStatusInput">Application Decision / Status *</label>
+            <select id="reviewAppStatusInput" required>
+              <option value="Pending">Pending</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Approved">Approved</option>
+              <option value="Declined">Declined</option>
+            </select>
+          </div>
+          <div class="form-group" id="declineReasonGroup" hidden>
+            <label for="reviewDeclineReasonInput">Reason for Declining *</label>
+            <textarea id="reviewDeclineReasonInput" rows="2" placeholder="Specify reason for declining application..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="reviewInternalNotesInput">Internal Administrative Notes</label>
+            <textarea id="reviewInternalNotesInput" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Application Audit History</label>
+            <div id="reviewAppHistoryList" class="history-audit-box"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="reviewAppModal">Close</button>
+          <button type="submit" class="btn btn-primary btn-sm">Record Decision</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Record Payment Modal (Strict Admin Verification) -->
+  <div class="modal-backdrop" id="recordPaymentModal" role="dialog" aria-modal="true" aria-labelledby="recordPayTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="recordPayTitle">Record &amp; Verify Tenant Payment</h3>
+        <button type="button" class="modal-close" data-close-modal="recordPaymentModal" aria-label="Close">×</button>
+      </div>
+      <form id="recordPaymentForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="payTenantSelect">Select Tenant *</label>
+            <select id="payTenantSelect" required></select>
+          </div>
+          <div id="payTenantBalanceSummary" class="info-box">Select a tenant to view current balance.</div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="payAmountInput">Verified Amount Received (₱) *</label>
+              <input id="payAmountInput" type="number" min="1" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="payDateInput">Payment Date *</label>
+              <input id="payDateInput" type="date" required>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="payMethodSelect">Payment Method *</label>
+              <select id="payMethodSelect" required>
+                <option value="Cash">Cash</option>
+                <option value="GCash">GCash</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Maya">Maya</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="payReferenceInput">Reference / OR Number *</label>
+              <input id="payReferenceInput" required placeholder="e.g., GCash Ref or Cash OR#">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="payStatusOverride">Verified Payment Status *</label>
+            <select id="payStatusOverride" required>
+              <option value="Paid">Paid (Full Settlement)</option>
+              <option value="Partially Paid">Partially Paid</option>
+              <option value="Pending">Pending Verification</option>
+            </select>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="payVerifyCheckbox" required>
+            <span>I confirm that the funds have been physically or electronically verified by an authorized administrator.</span>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="recordPaymentModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Verified Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Payment Receipt Modal -->
+  <div class="modal-backdrop" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="receiptModalTitle">Official Payment Receipt</h3>
+        <button type="button" class="modal-close" data-close-modal="receiptModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="receiptModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="receiptModal">Close</button>
+        <button type="button" class="btn btn-primary btn-sm" id="printReceiptBtn">Print Receipt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. New Announcement Modal -->
+  <div class="modal-backdrop" id="announcementModal" role="dialog" aria-modal="true" aria-labelledby="annModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="annModalTitle">Post System Announcement</h3>
+        <button type="button" class="modal-close" data-close-modal="announcementModal" aria-label="Close">×</button>
+      </div>
+      <form id="announcementForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="annTitleInput">Announcement Title *</label>
+            <input id="annTitleInput" required placeholder="e.g., Scheduled Water Tank Maintenance">
+          </div>
+          <div class="form-group">
+            <label for="annPrioritySelect">Priority Level</label>
+            <select id="annPrioritySelect">
+              <option value="Normal">Normal</option>
+              <option value="Important">Important</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="annBodyInput">Details *</label>
+            <textarea id="annBodyInput" rows="3" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="announcementModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Publish Announcement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. Add Admin Role Modal (RBAC) -->
+  <div class="modal-backdrop" id="addStaffModal" role="dialog" aria-modal="true" aria-labelledby="addStaffTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="addStaffTitle">Add Authorized Admin User</h3>
+        <button type="button" class="modal-close" data-close-modal="addStaffModal" aria-label="Close">×</button>
+      </div>
+      <form id="addStaffForm">
+        <div class="modal-body">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="staffNameInput">Full Name *</label>
+              <input id="staffNameInput" required>
+            </div>
+            <div class="form-group">
+              <label for="staffUsernameInput">Username *</label>
+              <input id="staffUsernameInput" required>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="staffRoleSelect">Administrative Role *</label>
+              <select id="staffRoleSelect" required>
+                <option value="Super Admin">Super Admin (Full Access)</option>
+                <option value="Property Manager">Property Manager (Operations &amp; Billing)</option>
+                <option value="Billing Officer">Billing Officer (Payments &amp; Reports)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="staffPasswordInput">Initial Password *</label>
+              <div class="password-field" style="position:relative;display:flex;align-items:center;">
+                <input id="staffPasswordInput" type="password" minlength="8" required style="padding-right:62px;">
+                <button type="button" class="password-toggle" data-toggle-pass="staffPasswordInput" aria-label="Show password" style="position:absolute;right:8px;padding:4px 8px;border:1px solid #E3EAE3;border-radius:7px;background:#EBF3EC;color:#2D5A3C;font-size:10.5px;font-weight:700;">Show</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="addStaffModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Create Admin Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
