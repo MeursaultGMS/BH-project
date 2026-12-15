@@ -51,7 +51,7 @@
 const
  KEY   = 'bh-portal-v2',               // [S1.1] localStorage key (v2 = new data shape)
  HOUSE = 'Sampaguita Boardinghouse';   // [S1.2] name shown on receipts and title
-const TYPES = ['Single', 'Studio', 'Bedspace'];   // [S1.3] allowed room types
+const TYPES = ['Single', 'Studio', 'Bedspace']; // [S1.3] allowed room types
 // [S1.4] room type -> photo file (put the 3 images next to index.html)
 const ROOM_IMG = { Single: 'single.png', Studio: 'studiotype.png', Bedspace: 'bedspacer.png' };
 // [S1.5] short description shown on each room card
@@ -61,18 +61,20 @@ const TYPE_LABEL = {
   Bedspace: 'Bedspace - shared room, 1 bed'
 };
 
-/* ===== [S2] SMALL HELPERS =========================================== */
+/*[S2] SMALL HELPERS */
 // [S2.1] app state. db = all data. SESS = logged in users. ov = owner overview filters.
 let db, SESS = { tenant: null, staff: null }, lookup = null, pick = '', done = null;
 let ov = { inc: 'month', rep: 'month', pf: 'All', pm: '', pt: '', mm: '' };   // income filter, report filter, Payments page: due-date pill, history month, history tenant
 
-const $ = s => document.querySelector(s);                                   // [S2.2] shortcut for querySelector
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); // [S2.3] stops HTML injection
-const peso = n => '₱' + Number(n).toLocaleString('en-PH');                  // [S2.4] 2500 -> ₱2,500
+const $ = s => document.querySelector(s); // [S2.2] shortcut for querySelector
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ 
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); // [S2.3] stops HTML injection
+const peso = n => '₱' + Number(n).toLocaleString('en-PH'); // [S2.4] 2500 -> ₱2,500
 // [S2.5] today's date as YYYY-MM-DD in the user's local time
-const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10) };
-const digits = s => String(s).replace(/\D/g, '');                           // [S2.6] keep only numbers (phone matching)
-const nid = () => ++db.seq;                                                 // [S2.7] next unique id  [BACKEND] the database creates ids
+const today = () => { 
+  const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10) };
+const digits = s => String(s).replace(/\D/g, '');// [S2.6] keep only numbers (phone matching)
+const nid = () => ++db.seq;// [S2.7] next unique id  [BACKEND] the database creates ids
 // [S2.8] save everything. [BACKEND] replace with: await fetch('/api/...') calls per change
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)) } catch (e) {} };
 // [S2.9] small popup message at the bottom
@@ -88,22 +90,23 @@ const rcpt = n => 'R-' + String(n).padStart(4, '0');                       // [S
 /* ===== [S3] SEED DATA (demo database) =============================== */
 // [S3.1] builds the starting data. [BACKEND] these become database tables (see BACKEND_GUIDE.md)
 async function seed() {
-  const o = await sha('owner123'), m = await sha('manager123'), t = await sha('tenant123');
+  const o = await sha('Admin123'), m = await sha('Manager123'), t = await sha('Tenant123');
   return {
     seq: 100, rc: 6,                               // seq = id counter, rc = receipt counter
     gone: { rooms: {}, tenants: {} },              // names of deleted rooms/tenants so old receipts still show a name
     users: [                                        // login accounts (role decides which portal opens)
-      { id: 1, username: 'owner',   password: o, role: 'owner' },
-      { id: 2, username: 'manager', password: m, role: 'manager' },
-      { id: 3, username: 'maria',   password: t, role: 'tenant' },
-      { id: 4, username: 'jun',     password: t, role: 'tenant' }],
+      { id: 1, username: 'Admin',   password: o, role: 'Admin' },
+      { id: 2, username: 'Manager', password: m, role: 'Manager' },
+      { id: 3, username: 'maria',   password: t, role: 'Tenant' }],
     tenants: [                                      // tenant profile, linked to users by "user"
-      { id: 1, user: 3, name: 'Maria Santos',  phone: '0917 000 0001', email: 'maria.santos@gmail.com',  address: 'Purok 3, Sample Barangay', date: '2026-06-01' },
-      { id: 2, user: 4, name: 'Jun Dela Cruz', phone: '0917 000 0002', email: 'jun.delacruz@gmail.com', address: 'Purok 7, Sample Barangay', date: '2026-08-15' }],
+      { id: 1, user: 3, name: 'Maria Santos',  phone: '0917 000 0001', email: 'maria.santos@gmail.com',  address: 'Purok 3, Sample Barangay', date: '2026-06-01' }],
     rooms: [                                        // [id, number, type, monthly rate, status]
-      [1, '101', 'Single', 2500, 'Occupied'], [2, '102', 'Single', 2500, 'Occupied'],
-      [3, '103', 'Studio', 4000, 'Available'], [4, '104', 'Studio', 4000, 'Reserved'],
-      [5, '105', 'Bedspace', 1500, 'Available'], [6, '201', 'Studio', 4000, 'Maintenance'],
+      [1, '101', 'Single', 2500, 'Occupied'], 
+      [2, '102', 'Single', 2500, 'Occupied'],
+      [3, '103', 'Studio', 4000, 'Available'], 
+      [4, '104', 'Studio', 4000, 'Reserved'],
+      [5, '105', 'Bedspace', 1500, 'Available'],
+      [6, '201', 'Studio', 4000, 'Maintenance'],
       [7, '106', 'Single', 2500, 'Available']
     ].map(([id, number, type, rate, status]) => ({ id, number, type, rate, status })),
     reservations: [{ id: 1, name: 'Ana Lim', phone: '0917 000 0003', email: 'ana.lim@gmail.com', address: 'Purok 5, Sample Barangay', room: 4, rdate: '2026-12-01', move: '2026-12-15', status: 'Pending' }],
@@ -112,10 +115,19 @@ async function seed() {
       { id: 1, tenant: 1, room: 1, start: '2026-06-01', end: '', rent: 2500, dueDay: 5,  status: 'Active' },
       { id: 2, tenant: 2, room: 2, start: '2026-08-15', end: '', rent: 2500, dueDay: 15, status: 'Active' }],
     // payment: kind = 'Rent due' | 'Advance' | 'Utility', period = month it pays for, by = who collected it
-    payments: [[1, 1, '2026-09-05', 'Cash (face to face)', 'Paid'], [2, 1, '2026-10-04', 'Cash (face to face)', 'Paid'], [3, 1, '2026-11-05', 'Cash (face to face)', 'Paid'],
-               [4, 2, '2026-09-06', 'Cash (face to face)', 'Paid'], [5, 2, '2026-10-06', 'Cash (face to face)', 'Paid'], [6, 2, '2026-11-10', 'GCash', 'Pending']]
-      .map(([id, rental, date, method, status]) => ({ id, rental, amount: 2500, date, method, status, receipt: rcpt(id), kind: 'Rent due', period: date.slice(0, 7), note: '', by: 'owner' })),
-    expenses: [{ id: 1, user: 1, desc: 'Electricity bill', amount: 3200, date: '2026-11-12' }, { id: 2, user: 1, desc: 'Water bill', amount: 900, date: '2026-11-14' }, { id: 3, user: 1, desc: 'Electricity bill', amount: 3000, date: '2026-10-12' }],
+    payments: [
+      [1, 1, '2026-09-05', 'Cash (face to face)', 'Paid'],
+      [2, 1, '2026-10-04', 'Cash (face to face)', 'Paid'],
+      [3, 1, '2026-11-05', 'Cash (face to face)', 'Paid'],
+      [4, 2, '2026-09-06', 'Cash (face to face)', 'Paid'], 
+      [5, 2, '2026-10-06', 'Cash (face to face)', 'Paid'], 
+      [6, 2, '2026-11-10', 'GCash', 'Pending']].map(([id, rental, date, method, status]) => ({ 
+        id, rental, amount: 2500, date, method, status, receipt: rcpt(id), 
+        kind: 'Rent due', period: date.slice(0, 7), note: '', by: 'owner' })),
+    expenses: [
+      { id: 1, user: 1, desc: 'Electricity bill', amount: 3200, date: '2026-11-12' }, 
+      { id: 2, user: 1, desc: 'Water bill', amount: 900, date: '2026-11-14' }, 
+      { id: 3, user: 1, desc: 'Electricity bill', amount: 3000, date: '2026-10-12' }],
     maint: [   // caretaker log. loc = free text place, rental = tenant room (optional), priority = Normal | Urgent
       { id: 1, rental: 2, desc: 'Ceiling fan stopped working', date: '2026-11-20', status: 'Open', priority: 'Normal' },
       { id: 2, loc: 'Ground Pantry', desc: 'Refill 5-gallon drinking water containers (4x)', date: '2026-12-05', status: 'Done', priority: 'Normal' },
@@ -392,7 +404,9 @@ const AVATAR = '<svg viewBox="0 0 24 24" fill="#111" aria-hidden="true"><circle 
 
 /* ===== [S10] PAGE SHELLS ============================================ */
 // [S10.1] top green band with links. mark=false hides the round logo
-const band = (links, cur, mark = true) => `<header class="band${mark ? '' : ' nomark'}">${mark ? '<a class="mark" href="#home"><img src="logo.png" alt="Sampaguita home" width="50" height="50" style="border-radius: 30px"r></a>' : ''}<nav>${links.map(([h, l]) => `<a href="#${h}" class="${h === cur ? 'on' : ''}">${l}</a>`).join('')}</nav></header>`;
+const band = (links, cur, mark = true) =>
+  `<header class="band${mark ? '' : ' nomark'}">${mark ? '<a class="mark" href="#home"><img src="logo.png" alt="Sampaguita home" width="90" height="90" style="border-radius: 30px"></a>' : ''}
+<nav>${links.map(([h, l]) => `<a href="#${h}" class="${h === cur ? 'on' : ''}">${l}</a>`).join('')}</nav></header>`;
 const BASE = [['about', 'About us'], ['portal', 'Portals']];
 const RESNAV = [['rooms', 'Available rooms'], ['reserve', 'Reserve'], ['status', 'My reservation'], ['portal', 'Portals']];
 const wordmark = () => '<div class="titlebar"><h1>SAMPAGUITA</h1><h1 class="r">BOARDINGHOUSE</h1></div>';

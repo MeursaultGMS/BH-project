@@ -413,7 +413,7 @@ body.auth{
   display: inline-block;
   margin-bottom: 12px;
   color: var(--sage);
-  font: 700 .85rem 'DM sans', sans-serif, (--serif);
+  font: 700 .85rem 'DM sans', sans-serif;
   text-decoration: none;
 }
 .auth-card{
