@@ -30,7 +30,7 @@ C1 COLORS + BASE(variables are used everywhere)
 }
 body{
   margin: 0;
-  background: radial-gradient(var(--bg) 0%, var(--accent));
+  background: var(--bg);
   color: var(--ink);
   font: 16px/1.5 'Public Sans', system-ui,sans-serif
 }
