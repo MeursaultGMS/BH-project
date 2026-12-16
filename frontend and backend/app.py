@@ -39,7 +39,7 @@ import config
 import database
 from database import ex, q, q1
 
-# ===== [B1] SETUP ==================================================
+#[B1] SETUP 
 if len(config.SECRET_KEY) < 32:
     raise SystemExit('SECRET_KEY is missing or too short (need 32+ characters).\n'
                      'Create one with:  python -c "import secrets; print(secrets.token_hex(32))"\n'
@@ -85,7 +85,7 @@ PRIORITIES = ('Normal', 'Urgent')
 KINDS = ('Rent due', 'Advance')
 STAFF_ROLES = ('owner', 'manager')
 
-# ===== [B2] INPUT CHECKS ===========================================
+# [B2] INPUT CHECKS
 USERNAME_RE = re.compile(r'^[A-Za-z0-9_.-]{3,50}$')
 EMAIL_RE = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
 MONTH_RE = re.compile(r'^\d{4}-(0[1-9]|1[0-2])$')
@@ -207,7 +207,7 @@ def not_found(what='Record'):
     raise ApiError(f'{what} not found.', 404)
 
 
-# ===== [B3] SECURITY: rate limits + who is signed in ===============
+#  [B3] SECURITY: rate limits + who is signed in 
 class Limiter:
     
     def __init__(self):
@@ -283,7 +283,7 @@ def is_manager():
     return bool(g.me) and g.me['role'] == 'manager'
 
 
-# ===== [B4] BUSINESS LOGIC =========================================
+# [B4] BUSINESS LOGIC 
 def setting(name):
     return q1('SELECT `value` FROM settings WHERE name=%s', (name,))['value']
 
@@ -401,7 +401,7 @@ def bill_calc(rent, x):
     return {'eu': eu, 'wu': wu, 'ok': ok, 'has': has, 'elec': elec, 'water': water, 'total': rent + elec + water}
 
 
-# ===== [B5] BOOTSTRAP: what each person may see ====================
+# [B5] BOOTSTRAP: what each person may see 
 ROOMS_SQL = 'SELECT id, `number`, type, rate, status FROM rooms WHERE deleted_at IS NULL'
 TENANTS_SQL = ('SELECT id, user_id AS `user`, name, phone, email, address, joined AS `date` '
                'FROM tenants WHERE deleted_at IS NULL')
@@ -511,7 +511,7 @@ def health():
     return {'status': 'up'}
 
 
-# ===== [B6] LOGIN ROUTES ===========================================
+#  [B6] LOGIN ROUTES 
 @endpoint('/api/auth/login', ['POST'])
 def login():
     d = body()
@@ -540,7 +540,7 @@ def logout():
     return {}
 
 
-# ===== [B7] ROOMS (owner + manager) ================================
+#  [B7] ROOMS (owner + manager) 
 def room_fields(d, room_id=0):
     number = get_text(d, 'number', 'Room number', 20)
     typ = get_choice(d, 'type', 'Type', TYPES)
@@ -588,7 +588,7 @@ def room_delete(rid):
     return {'message': 'Room deleted'}
 
 
-# ===== [B8] RESERVATIONS ===========================================
+#  [B8] RESERVATIONS 
 @endpoint('/api/reservations', ['POST'])                                # PUBLIC
 def reservation_create():
     key = f'res:{client_ip()}'
@@ -734,7 +734,7 @@ def manager_delete(uid):
     return {'message': 'Manager removed'}
 
 
-# ===== [B10] PAYMENTS + EXPENSES ===================================
+#  [B10] PAYMENTS + EXPENSES 
 @endpoint('/api/payments', ['POST'], 'staff')
 def payment_create():
     d = body()
@@ -773,7 +773,7 @@ def expense_add():
     return {'message': 'Expense saved'}
 
 
-# ===== [B11] ELECTRICITY + WATER BILLS =============================
+#  [B11] ELECTRICITY + WATER BILLS 
 @endpoint('/api/readings', ['PUT'], 'staff')
 def reading_save():
     """Saves ONE typed meter field (prev | curr | wprev | wcurr)."""
@@ -852,7 +852,7 @@ def bill_pay():
     return {'message': 'Marked paid. Receipts created' + ('. Owner notified.' if is_manager() else '')}
 
 
-# ===== [B12] MAINTENANCE, INSPECTIONS, NOTIFICATIONS ===============
+#  [B12] MAINTENANCE, INSPECTIONS, NOTIFICATIONS 
 @endpoint('/api/maintenance/request', ['POST'], 'tenant')               # tenant portal
 def maintenance_request():
     desc = get_text(body(), 'desc', 'Problem', 500)
@@ -938,7 +938,7 @@ def notifications_read_all():
     return {}
 
 
-# ===== [B13] FRONTEND FILES + SECURITY HEADERS + ERRORS ============
+#  [B13] FRONTEND FILES + SECURITY HEADERS + ERRORS 
 @app.get('/')
 def index():
     return send_from_directory(app.static_folder, 'index.html')

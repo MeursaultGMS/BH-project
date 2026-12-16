@@ -47,5 +47,5 @@ python app.py
 ```
 ```
 ## Differences from the old demo you should know about
-* Roles are stored lowercase: `owner`, `manager`, `tenant` (the old seed used `Admin`/`Manager`/`Tenant`, which app.js's checks never matched).
+* Roles are stored lowercase: `owner`, `manager`, `tenant` 
 * Logins are case-insensitive.
